@@ -1,13 +1,15 @@
 # Self-Shot In-Context Learning for Robot-Use Agents
 
+[Visit the project website](https://ai-nuts.github.io/self-shot/)
+
 The interactive project page shows how a robot can reuse successful actions from a previous attempt as demonstrations for the next one. It includes recorded grasps, side-by-side replays and RoboDojo results. The page opens in English and also supports Chinese.
 
 ## Preview locally
 
-With read access to this repository and GitHub CLI signed in, run the following commands from a directory where you want to keep the checkout.
+With Git and Python 3 installed, run these commands in the directory where you want to keep the checkout.
 
 ```sh
-gh repo clone ai-nuts/self-shot
+git clone https://github.com/ai-nuts/self-shot.git
 cd self-shot
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
