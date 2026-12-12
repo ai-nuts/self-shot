@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#091527" />
+    <meta
+      name="description"
+      content="Self-Shot turns a robot’s own successful actions into demonstrations for its next attempt. Explore the recordings, method and evaluation."
+    />
+    <title>Self-Shot In-Context Learning for Robot-Use Agents</title>
+    <link rel="icon" href="favicon.ico?v=s-grip" sizes="16x16 24x24 32x32 48x48 64x64" />
+    <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-s-grip-32.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="brand/favicon-s-grip.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-s-grip.png" />
+    <link rel="preload" href="brand/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="media/portal/success-wall-still.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="inspector.css" />
+    <link rel="stylesheet" href="benchmark.css" />
+    <script defer src="scores.js"></script>
+    <script defer src="lab-data.js"></script>
+    <script defer src="media/pairs/cases.js"></script>
+    <script defer src="site-locale.js"></script>
+    <script defer src="media/portal/runs.js"></script>
+    <script defer src="story.js"></script>
+    <script defer src="media/frames/index.js"></script>
+    <script defer src="recorded-film.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="inspector.js"></script>
+    <script defer src="pairs.js"></script>
+    <script defer src="benchmark-chart.js"></script>
+    <script defer src="episode-progress-data.js"></script>
+    <script defer src="episode-progress.js"></script>
+    <script defer src="benchmark-tasks.js"></script>
+    <script defer src="benchmark.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#method" data-copy="skip">Skip to the method</a>
+    <div class="reading" aria-hidden="true"></div>
+    <main>
+      <section id="top" class="opening" aria-label="Self-Shot">
+        <nav class="institution-marks" data-aria="logos" aria-label="Author institutions">
+          <a href="https://www.ntu.edu.sg/"><img src="media/institutions/ntu.webp" data-alt="ntu" alt="Nanyang Technological University" width="404" height="145"></a>
+          <a href="https://www.microsoft.com/en-us/research/"><img src="media/institutions/msr.webp" data-alt="msr" alt="Microsoft Research" width="412" height="145"></a>
+          <a href="https://nus.edu.sg/"><img src="media/institutions/nus.webp" data-alt="nus" alt="National University of Singapore" width="241" height="110"></a>
+          <a href="https://www.zju.edu.cn/english/"><img src="media/institutions/zju.webp" data-alt="zju" alt="Zhejiang University" width="145" height="145"></a>
+        </nav>
+        <div class="opening-links">
+          <a class="research-link" href="https://zeyangguan.github.io/SEEK-Agentic-Robot-Manipulation/"><span data-copy="moreResearch">More Research</span> <strong>SEEK</strong></a>
+          <div class="language-switch" role="group" aria-label="Page language" data-aria="language">
+            <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+            <button type="button" lang="zh-CN" data-lang="zh" aria-pressed="false">中文</button>
+          </div>
+        </div>
+        <div id="idea" class="idea-anchor"></div>
+        <div class="opening-pin">
+          <div
+            class="task-gallery"
+            role="img"
+            data-aria="wall" aria-label="Successful Self-Shot runs from 18 different simulation tasks, including arranging digits, folding clothes, inserting tubes and packing a box."
+          ></div>
+          <div class="portal-light" aria-hidden="true"></div>
+          <div class="opening-copy">
+            <h1 class="paper-title">
+              <img class="wordmark" src="brand/self-shot-on-navy.svg" alt="Self-Shot" width="358" height="64" />
+              <span class="hero-line"><span data-copy="titleStart">In-Context Learning for </span><span class="title-accent" data-copy="titleSubject">Robot-Use Agents</span><span data-copy="titleEnd"></span></span>
+            </h1>
+            <div class="project-credits">
+              <ul class="author-list" role="list" data-aria="authors" aria-label="Authors">
+                <li>Qihao Zhao<sup>1</sup></li>
+                <li>Zeyang Guan<sup>1</sup></li>
+                <li>Yangyu Huang<sup>2*</sup></li>
+                <li>Yalun Dai<sup>1</sup></li>
+                <li>Lingao Xiao<sup>3</sup></li>
+                <li>Rui Gong<sup>1</sup></li>
+                <li>Haozhe Du<sup>3</sup></li>
+                <li>Xuehui Yu<sup>3</sup></li>
+                <li>Hao Li<sup>1</sup></li>
+                <li>Yunqi Cao<sup>4</sup></li>
+                <li>Luming Zhan<sup>1</sup></li>
+                <li>Ye Lu<sup>1</sup></li>
+                <li>Haowen Bai<sup>1</sup></li>
+                <li>Scarlett Li<sup>2</sup></li>
+                <li>Kim-Hui Yap<sup>1*</sup></li>
+              </ul>
+              <ul class="affiliation-list" role="list" data-aria="affiliations" aria-label="Affiliations">
+                <li><sup>1</sup> <span data-copy="ntu">Nanyang Technological University</span></li>
+                <li><sup>2</sup> <span data-copy="msr">Microsoft Research</span></li>
+                <li><sup>3</sup> <span data-copy="nus">National University of Singapore</span></li>
+                <li><sup>4</sup> <span data-copy="zju">Zhejiang University</span></li>
+              </ul>
+            </div>
+            <a class="hero-result" href="#results">
+              <strong></strong>
+              <span data-copy="resultLink">mean gain over RoboICL across 42 zero-shot tasks</span>
+            </a>
+          </div>
+          <div class="intro-beats">
+            <div class="intro-beat motivation">
+              <h2 data-copy="motivationTitle">What if no one shows the robot how?</h2>
+              <p data-copy="motivationText">The goal is to make the largest number from four digits. The robot gets no example to follow.</p>
+            </div>
+            <div class="intro-beat idea">
+              <h2 data-copy="ideaTitle">A successful grasp becomes an example.</h2>
+              <p data-copy="ideaText">Placing the 0 completes 8720. Self-Shot saves the images and actions from that grasp for the next attempt.</p>
+            </div>
+          </div>
+          <a class="scroll-cue" href="#idea" data-aria="explore" aria-label="Explore the method"></a>
+        </div>
+      </section>
+      <section id="method" class="journey recording-grasps" data-aria="method" aria-label="From a grasp to the next demonstration">
+        <div class="journey-pin">
+          <div class="cinema">
+            <div class="shot-title">
+              <h2 id="chapter-title">Record the grasps</h2>
+              <p id="chapter-desc"></p>
+            </div>
+            <figure class="projection-stage">
+              <canvas
+                id="story-canvas"
+                role="img"
+                data-aria="story" aria-label="Recorded digit-arranging trial, gripper paths and demonstration assembly"
+              ></canvas>
+              <figcaption id="scene-detail"></figcaption>
+            </figure>
+          </div>
+          <div class="method-line" aria-hidden="true"><i></i></div>
+        </div>
+        <ol class="sr-only" id="method-transcript" data-aria="steps" aria-label="Method steps"></ol>
+      </section>
+      <section id="replay" class="inspector" data-aria="replay" aria-label="Grasp replay"></section>
+      <section
+        id="cases"
+        class="pair-section"
+        data-aria="cases" aria-label="Selected Self-Shot and RoboICL runs on the same layouts"
+      ></section>
+      <section
+        id="results"
+        class="benchmark"
+        data-aria="results" aria-label="Benchmark results"
+      ></section>
+    </main>
+    <footer class="outro">
+      <a class="identity" href="#top"><img src="brand/self-shot-on-navy.svg" alt="Self-Shot" width="134" height="24" /></a>
+      <a href="#top" data-copy="back">Back to top</a>
+    </footer>
+    <div class="grasp-pointer" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" focusable="false">
+        <defs>
+          <path id="grip-jaw" d="M43 16H29Q27 16 26 17L17 26Q16 27 16 29V32L23 39" />
+        </defs>
+        <g class="grip-jaw"><use href="#grip-jaw"/></g>
+        <g transform="rotate(180 32 32)">
+          <g class="grip-jaw"><use href="#grip-jaw"/></g>
+        </g>
+        <path class="grip-block" d="M32 24L40 32 32 40 24 32Z" fill="#ffca91" />
+      </svg>
+    </div>
+  </body>
+</html>

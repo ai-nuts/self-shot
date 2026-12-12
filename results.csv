@@ -1,0 +1,7 @@
+category,tasks,roboicl_0shot_medium,self_shot_0shot_medium,gain_0shot,roboicl_1shot_medium_paired,self_shot_1shot_medium_paired,paired_1shot_tasks
+generalization,12,35.48,53.13,17.65,92.13,90.63,2
+memory,6,44.42,71.79,27.38,100.00,100.00,1
+precision,8,25.81,34.50,8.69,50.00,55.00,1
+long-horizon,8,40.83,48.72,7.89,56.50,54.25,3
+open,8,61.63,65.78,4.16,,,0
+all,42,40.91,53.82,12.90,71.96,71.29,7
