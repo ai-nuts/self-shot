@@ -17,6 +17,7 @@
   const runs = window.selfShotWallRuns;
   const result = $(".hero-result strong");
   const light = $(".portal-light");
+  const trailer = $("#video");
   function translate() {
     const points = snapshot.overall.gap.toFixed(2);
     result.textContent = window.siteCopy.pick("+" + points + " pts", "+" + points + " 分");
@@ -224,7 +225,7 @@
     const quiet = reduced.matches;
     const methodEnter = quiet ? 0.96 : 0.93;
     reading.classList.toggle("over-method", p >= methodEnter && scroll < methodBottom);
-    const playing = onScreen && !quiet;
+    const playing = onScreen && !quiet && !trailer.open;
     gallery.classList.toggle("at-rest", playing && p === 0);
     if (document.hidden || quiet) releasePointer();
     else if (p > 0 && lastProgress <= 0) resetWall();
@@ -344,7 +345,7 @@
     highlightFilm(lastProgress === 0 ? target.closest(".task-film") : null);
   }
   function followPointer(event) {
-    if (event.pointerType !== "mouse" || !finePointer.matches || document.hidden) {
+    if (event.pointerType !== "mouse" || !finePointer.matches || document.hidden || trailer.open) {
       releasePointer();
       return;
     }
@@ -372,6 +373,46 @@
   window.addEventListener("blur", releasePointer);
   window.addEventListener("pagehide", releasePointer);
   finePointer.addEventListener("change", releasePointer);
+
+  const movie = trailer.querySelector("video");
+  const play = $(".trailer-play");
+  function showTrailer() {
+    releasePointer();
+    trailer.showModal();
+    queue();
+  }
+  function startMovie() {
+    // Keep the native controls available if playback requires another gesture.
+    movie.play().catch(() => { play.hidden = false; });
+  }
+  $(".watch-video").addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showTrailer();
+    startMovie();
+  });
+  play.addEventListener("click", startMovie);
+  movie.addEventListener("play", () => { play.hidden = true; });
+  $(".trailer-close").addEventListener("click", () => trailer.close());
+  trailer.addEventListener("click", (event) => {
+    if (event.target === trailer) trailer.close();
+  });
+  trailer.addEventListener("close", () => {
+    movie.pause();
+    movie.load(); // Restore the cover and stop fetching the rest of the film.
+    play.hidden = false;
+    if (location.hash === "#video")
+      history.replaceState(history.state, "", location.pathname + location.search);
+    queue();
+  });
+  // A shared link opens the cover and waits for the visitor to start the audio.
+  function followVideoLink() {
+    if (location.hash === "#video") showTrailer();
+    else if (trailer.open) trailer.close();
+  }
+  window.addEventListener("hashchange", followVideoLink);
+  followVideoLink();
+
   new ResizeObserver(measure).observe(pin);
   window.addEventListener("selfshot-grasp-frame", measure);
   document.fonts.ready.then(measure);

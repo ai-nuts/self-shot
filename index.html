@@ -18,18 +18,18 @@
     <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-s-grip.png" />
     <link rel="preload" href="brand/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="media/portal/success-wall-still.webp" as="image" />
-    <link rel="stylesheet" href="style.css?v=code-github-2" />
+    <link rel="stylesheet" href="style.css?v=video-1" />
     <link rel="stylesheet" href="inspector.css" />
     <link rel="stylesheet" href="benchmark.css" />
     <script defer src="scores.js"></script>
     <script defer src="lab-data.js"></script>
     <script defer src="media/pairs/cases.js"></script>
-    <script defer src="site-locale.js?v=code-github-2"></script>
+    <script defer src="site-locale.js?v=video-1"></script>
     <script defer src="media/portal/runs.js"></script>
     <script defer src="story.js"></script>
     <script defer src="media/frames/index.js"></script>
     <script defer src="recorded-film.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="app.js?v=video-1"></script>
     <script defer src="inspector.js"></script>
     <script defer src="pairs.js"></script>
     <script defer src="benchmark-chart.js"></script>
@@ -102,6 +102,10 @@
               <strong></strong>
               <span data-copy="resultLink">mean gain over RoboICL across 42 zero-shot tasks</span>
             </a>
+            <a class="watch-video" href="media/self-shot-en.mp4" aria-haspopup="dialog" aria-controls="video">
+              <span data-copy="watchVideo">Watch video</span>
+              <time datetime="PT38S">0:38</time>
+            </a>
           </div>
           <div class="intro-beats">
             <div class="intro-beat motivation">
@@ -170,6 +174,24 @@
       <a class="identity" href="#top"><img src="brand/self-shot-on-navy.svg" alt="Self-Shot" width="134" height="24" /></a>
       <a href="#top" data-copy="back">Back to top</a>
     </footer>
+    <dialog id="video" class="trailer" aria-label="Self-Shot video in English" data-aria="videoTitle">
+      <div class="trailer-bar">
+        <img src="brand/self-shot-on-navy.svg" alt="Self-Shot" width="112" height="20" />
+        <span><span data-copy="videoLanguage">English</span> · <time datetime="PT38S">0:38</time></span>
+        <button class="trailer-close" type="button" aria-label="Close video" data-aria="closeVideo" autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 4L16 16M16 4L4 16" />
+          </svg>
+        </button>
+      </div>
+      <div class="trailer-screen">
+        <video controls playsinline preload="none" lang="en" aria-label="Self-Shot"
+          poster="media/self-shot-en-cover.jpg" src="media/self-shot-en.mp4">
+          <a href="media/self-shot-en.mp4" data-copy="watchVideo">Watch video</a>
+        </video>
+        <button class="trailer-play" type="button" aria-label="Play video" data-aria="playVideo"></button>
+      </div>
+    </dialog>
     <div class="grasp-pointer" aria-hidden="true">
       <svg viewBox="0 0 64 64" fill="none" focusable="false">
         <defs>

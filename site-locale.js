@@ -2,6 +2,11 @@
 (() => {
   const copy = {
   "codeLink": ["Code on GitHub", "在 GitHub 上查看代码"],
+  "watchVideo": ["Watch video", "观看英文短片"],
+  "videoTitle": ["Self-Shot video in English", "Self-Shot 英文短片"],
+  "videoLanguage": ["English", "英文版"],
+  "playVideo": ["Play video", "播放短片"],
+  "closeVideo": ["Close video", "关闭短片"],
   "moreResearch": ["More Research", "更多研究"],
   "authors": ["Authors", "作者"],
   "affiliations": ["Affiliations", "作者机构"],

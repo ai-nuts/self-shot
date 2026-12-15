@@ -1,6 +1,8 @@
 # Self-Shot In-Context Learning for Robot-Use Agents
 
-[Visit the project website](https://ai-nuts.github.io/self-shot/)
+[Visit the project website](https://ai-nuts.github.io/self-shot/) · [▶ Watch the English video (0:38)](https://ai-nuts.github.io/self-shot/#video)
+
+[![Watch the English video about Self-Shot](media/self-shot-en-cover.jpg)](https://ai-nuts.github.io/self-shot/#video)
 
 The interactive project page shows how a robot can reuse successful actions from a previous attempt as demonstrations for the next one. It includes recorded grasps, side-by-side replays and RoboDojo results. The page opens in English and also supports Chinese.
 
