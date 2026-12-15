@@ -737,8 +737,7 @@ body:has(#method.recording-grasps) .reading.over-method {
   color: #fff;
   font-weight: 600;
 }
-.code-link svg { color: #b8dcff; }
-.code-link span { color: #b6cce3; font-size: .82em; font-weight: 480; }
+.code-link img { display: block; flex: none; object-fit: contain; }
 .code-link:is(:hover,:focus-visible) { background: #21416a; border-color: #b8dcff; }
 .research-link {
   display: inline-flex;
@@ -797,7 +796,7 @@ body:has(#method.recording-grasps) .reading.over-method {
   }
   .opening-links .language-switch { grid-area: 1 / 1 / 2 / 3; }
   .code-link { padding: .35em .65em; gap: .35em; }
-  .code-link svg { width: 15px; height: 15px; }
+  .code-link img { width: 17px; height: 17px; }
   .language-switch { padding-left: 0; border: 0; }
   .research-link { min-height: 28px; gap: .35em; }
   .research-link strong::before { margin-right: .35em; }
@@ -807,7 +806,6 @@ body:has(#method.recording-grasps) .reading.over-method {
 }
 @media (max-width: 389px) {
   .opening-links { column-gap: 8px; }
-  .code-link svg { display: none; }
 }
 @media (max-width: 352px) {
   .institution-marks a { padding-inline: 5px; }

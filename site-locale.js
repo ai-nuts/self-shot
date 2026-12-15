@@ -1,8 +1,7 @@
 "use strict";
 (() => {
   const copy = {
-  "codeLink": ["Code on GitHub (private repository)", "Code · GitHub 私有仓库"],
-  "privateRepo": ["Private", "私有"],
+  "codeLink": ["Code on GitHub", "在 GitHub 上查看代码"],
   "moreResearch": ["More Research", "更多研究"],
   "authors": ["Authors", "作者"],
   "affiliations": ["Affiliations", "作者机构"],
