@@ -620,9 +620,26 @@ body:has(#method.recording-grasps) .reading.over-method {
   transform-origin: left;
   transform: scaleX(0);
 }
-.citation {
+.acknowledgments, .citation {
   width: min(1250px, 91%);
   margin-inline: auto;
+}
+.acknowledgments {
+  padding-block: clamp(28px, 3vw, 46px);
+  border-bottom: 1px solid #b5c9df38;
+}
+.acknowledgments h2 {
+  margin: 0 0 .5rem;
+  font: 580 1.25rem/1.3 var(--sans);
+  letter-spacing: -.025em;
+}
+.acknowledgments p {
+  color: #b5c9df;
+  font: 400 .9375rem/1.7 var(--sans);
+  text-wrap: pretty;
+}
+.acknowledgments a:hover { color: white; }
+.citation {
   padding-block: clamp(40px, 5vw, 76px);
 }
 .citation-heading {
@@ -636,7 +653,7 @@ body:has(#method.recording-grasps) .reading.over-method {
   font: 550 clamp(2rem, 3.5vw, 3.5rem)/1.15 var(--sans);
   letter-spacing: -.04em;
 }
-.citation-heading a {
+.acknowledgments a, .citation-heading a {
   color: var(--ice);
   text-decoration: underline;
   text-underline-offset: .25em;
