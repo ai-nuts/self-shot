@@ -15,15 +15,8 @@
   const interval = (x, lo, hi) => clamp((x - lo) / (hi - lo));
   const smooth = (x) => x * x * (3 - 2 * x);
   const runs = window.selfShotWallRuns;
-  const result = $(".hero-result strong");
   const light = $(".portal-light");
   const trailer = $("#video");
-  function translate() {
-    const points = snapshot.overall.gap.toFixed(2);
-    result.textContent = window.siteCopy.pick("+" + points + " pts", "+" + points + " 分");
-  }
-  translate();
-  addEventListener("site-language", translate);
 
   // Composition in camera order: center x/y, width as a fraction of the
   // viewport, and roll in degrees. Keep the digit task (first) in front.

@@ -1,6 +1,7 @@
 "use strict";
 (() => {
   const copy = {
+  "paperLink": ["Paper on arXiv", "在 arXiv 上阅读论文"],
   "codeLink": ["Code on GitHub", "在 GitHub 上查看代码"],
   "watchVideo": ["Watch video", "观看英文短片"],
   "videoTitle": ["Self-Shot video in English", "Self-Shot 英文短片"],
@@ -22,7 +23,6 @@
   "titleStart": ["In-Context Learning for ", "面向"],
   "titleSubject": ["Robot-Use Agents", "机器人操控智能体"],
   "titleEnd": ["", "的上下文学习"],
-  "resultLink": [`mean gain over RoboICL across ${snapshot.rows.length} zero-shot tasks`, `${snapshot.rows.length} 项任务上相较 RoboICL 的零样本平均提升`],
   "explore": ["Explore the method", "了解方法"],
   "motivationTitle": ["What if no one shows the robot how?", "没有人示范，机器人该怎么做？"],
   "motivationText": ["The goal is to make the largest number from four digits. The robot gets no example to follow.", "任务是把四个数字排成最大的数。机器人只能先自己试一次。"],
