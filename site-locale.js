@@ -22,6 +22,10 @@
   "motivationText": ["The goal is to make the largest number from four digits. The robot gets no example to follow.", "任务是把四个数字排成最大的数。机器人只能先自己试一次。"],
   "ideaTitle": ["A successful grasp becomes an example.", "把成功的抓放变成示范。"],
   "ideaText": ["Placing the 0 completes 8720. Self-Shot saves the images and actions from that grasp for the next attempt.", "最后一个 0 放到位，8720 就排好了。Self-Shot 把这次抓放的画面和动作留给下一轮参考。"],
+  "citation": ["Citation", "论文引用"],
+  "copyBibtex": ["Copy BibTeX", "复制 BibTeX"],
+  "copiedBibtex": ["Copied", "已复制"],
+  "selectBibtex": ["Copy manually", "请手动复制"],
   "back": [
     "Back to top",
     "回到顶部"
@@ -156,5 +160,22 @@
       apply(lang);
     });
   }
+  const copyButton = document.getElementById("copy-bibtex");
+  const bibtex = document.getElementById("bibtex");
+  let resetCopy;
+  copyButton.hidden = false;
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(bibtex.textContent);
+      copyButton.textContent = pick(...copy.copiedBibtex);
+    } catch {
+      window.getSelection()?.selectAllChildren(bibtex);
+      copyButton.textContent = pick(...copy.selectBibtex);
+    }
+    clearTimeout(resetCopy);
+    resetCopy = setTimeout(() => {
+      copyButton.textContent = pick(...copy.copyBibtex);
+    }, 2000);
+  });
   apply(initial === "zh" ? "zh" : "en");
 })();

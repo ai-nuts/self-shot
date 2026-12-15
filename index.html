@@ -18,13 +18,13 @@
     <link rel="apple-touch-icon" sizes="180x180" href="brand/apple-touch-s-grip.png" />
     <link rel="preload" href="brand/Inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="media/portal/success-wall-still.webp" as="image" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=citation" />
     <link rel="stylesheet" href="inspector.css" />
     <link rel="stylesheet" href="benchmark.css" />
     <script defer src="scores.js"></script>
     <script defer src="lab-data.js"></script>
     <script defer src="media/pairs/cases.js"></script>
-    <script defer src="site-locale.js"></script>
+    <script defer src="site-locale.js?v=citation"></script>
     <script defer src="media/portal/runs.js"></script>
     <script defer src="story.js"></script>
     <script defer src="media/frames/index.js"></script>
@@ -143,6 +143,24 @@
         class="benchmark"
         data-aria="results" aria-label="Benchmark results"
       ></section>
+      <section id="citation" class="citation" aria-labelledby="citation-title">
+        <div class="citation-heading">
+          <h2 id="citation-title" data-copy="citation">Citation</h2>
+          <a href="https://arxiv.org/abs/2612.20074">arXiv:2612.20074</a>
+          <button type="button" id="copy-bibtex" data-copy="copyBibtex" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex">@misc{zhao2026selfshotincontextlearningrobotuse,
+  title={Self-Shot In-Context Learning for Robot-Use Agents},
+  author={<span>Qihao Zhao and Zeyang Guan and Yangyu Huang and Yalun Dai and Lingao Xiao and
+          Rui Gong and Haozhe Du and Xuehui Yu and Hao Li and Yunqi Cao and Luming Zhan and
+          Ye Lu and Haowen Bai and Scarlett Li and Kim-Hui Yap</span>},
+  year={2026},
+  eprint={2612.20074},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.20074},
+}</code></pre>
+      </section>
     </main>
     <footer class="outro">
       <a class="identity" href="#top"><img src="brand/self-shot-on-navy.svg" alt="Self-Shot" width="134" height="24" /></a>

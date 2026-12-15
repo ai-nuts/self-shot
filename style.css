@@ -566,6 +566,62 @@ body:has(#method.recording-grasps) .reading.over-method {
   transform-origin: left;
   transform: scaleX(0);
 }
+.citation {
+  width: min(1250px, 91%);
+  margin-inline: auto;
+  padding-block: clamp(40px, 5vw, 76px);
+}
+.citation-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.citation-heading h2 {
+  font: 550 clamp(2rem, 3.5vw, 3.5rem)/1.15 var(--sans);
+  letter-spacing: -.04em;
+}
+.citation-heading a {
+  color: var(--ice);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.citation-heading button {
+  margin-left: auto;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  color: var(--milk);
+  border: 1px solid #7196bf;
+  border-radius: 6px;
+  background: transparent;
+  font: 550 .9375rem/1.4 var(--sans);
+}
+.citation-heading button:hover {
+  background: #1c3553;
+}
+.citation pre {
+  margin: 0;
+  padding: clamp(16px, 2.2vw, 32px);
+  background: #101f35;
+  border-radius: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.citation code {
+  font: 400 1rem/1.65 var(--mono);
+  color: #d5e9ff;
+}
+@media (max-width: 1000px) {
+  .citation code span { white-space: normal; }
+}
+@media (max-width: 570px) {
+  .citation-heading { gap: .875rem .5rem; }
+  .citation-heading h2 { width: 100%; }
+  .citation-heading button { padding-inline: .625rem; }
+  .citation code { font-size: .875rem; }
+}
 .outro {
   padding: 26px 5vw;
   display: flex;
